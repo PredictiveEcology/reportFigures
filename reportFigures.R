@@ -6,8 +6,8 @@ defineModule(sim, list(
   keywords = c("report", "figures", "post-simulation"),
   timeunit = "year",
   authors = person("Eliot J B", "McIntire", role = c("aut", "cre")),
-  version = list(reportFigures = "0.1.1"),
-  reqdPkgs = list("PredictiveEcology/SpaDES.core@development (>= 3.3.0.9006)", "png"),
+  version = list(reportFigures = "0.1.2"),
+  reqdPkgs = list("PredictiveEcology/SpaDES.core@development (>= 3.3.0.9007)", "png"),
   parameters = bindrows(
     defineParameter("figures", "character", NA, NA, NA,
                     paste("Patterns for the figures to include, in this order.",
@@ -17,7 +17,9 @@ defineModule(sim, list(
                           "a named vector renames rows, e.g. c(Biomass = 'Aboveground biomass')")),
     defineParameter("ncol", "integer", 3L, 1L, NA, "Columns on pages of figures saved once"),
     defineParameter("nrow", "integer", 4L, 1L, NA, "Rows per page"),
-    defineParameter("panelSize", "numeric", 4, 0, NA, "Width and height of each panel, in inches")
+    defineParameter("panelSize", "numeric", 4, 0, NA, "Width and height of each panel, in inches"),
+    defineParameter("overwrite", "logical", TRUE, NA, NA,
+                    "Remove report pages from an earlier run in the same folder first; FALSE: stop instead")
   ),
   inputObjects = bindrows(),
   outputObjects = bindrows()
@@ -32,7 +34,7 @@ doEvent.reportFigures <- function(sim, eventTime, eventType) {
     report = {
       sim <- SpaDES.core::reportFigures(
         sim, figures = if (anyNA(Par$figures)) NULL else Par$figures, rowLabels = Par$rowLabels,
-        ncol = Par$ncol, nrow = Par$nrow, panelSize = Par$panelSize)
+        ncol = Par$ncol, nrow = Par$nrow, panelSize = Par$panelSize, overwrite = Par$overwrite)
     }
   )
   invisible(sim)

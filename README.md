@@ -27,3 +27,4 @@ out <- SpaDES.project::setupProject(
 | `ncol` | 3 | Columns on pages of figures saved once |
 | `nrow` | 4 | Rows per page |
 | `panelSize` | 4 | Width and height of each panel, in inches |
+| `overwrite` | `TRUE` | Remove report pages from an earlier run in the same folder first; `FALSE` stops instead |
