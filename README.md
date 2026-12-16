@@ -23,6 +23,7 @@ out <- SpaDES.project::setupProject(
 | Name | Default | Description |
 |---|---|---|
 | `figures` | `NA` | Patterns for the figures to include, in this order. `NA`: all |
+| `rowLabels` | `TRUE` | Labels for the time-series rows: `TRUE` the figure names, `FALSE` none, or a named vector to rename rows, e.g. `c(Biomass = "Aboveground biomass")` |
 | `ncol` | 3 | Columns on pages of figures saved once |
 | `nrow` | 4 | Rows per page |
 | `panelSize` | 4 | Width and height of each panel, in inches |
